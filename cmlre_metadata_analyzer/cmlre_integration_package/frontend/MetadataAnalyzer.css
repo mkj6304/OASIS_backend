@@ -1,0 +1,69 @@
+.metadata-analyzer { min-height: 100vh; background: #f5f7fa; }
+.ma-header { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 2rem 0; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+.ma-header-content { max-width: 1200px; margin: 0 auto; padding: 0 2rem; display: flex; justify-content: space-between; align-items: center; }
+.ma-logo-section h1 { margin: 0; font-size: 2rem; font-weight: 700; }
+.ma-subtitle { margin: 0.5rem 0 0 0; opacity: 0.9; font-size: 1rem; }
+.ma-ministry-info { text-align: right; font-size: 0.9rem; }
+.ma-ministry-name { opacity: 0.85; margin-top: 0.25rem; }
+.ma-nav-tabs { background: white; box-shadow: 0 2px 4px rgba(0,0,0,0.1); display: flex; justify-content: center; }
+.ma-nav-tabs button { padding: 1rem 2rem; border: none; background: transparent; color: #666; font-size: 1rem; font-weight: 500; cursor: pointer; border-bottom: 3px solid transparent; transition: all 0.3s; }
+.ma-nav-tabs button:hover { background: #f8f9fa; color: #1e3c72; }
+.ma-nav-tabs button.ma-tab-active { color: #1e3c72; border-bottom-color: #2a5298; background: #f8f9fa; }
+.ma-content { max-width: 1400px; width: 100%; margin: 2rem auto; padding: 0 2rem; }
+.ma-uploader { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); margin-bottom: 2rem; }
+.ma-uploader h2 { margin-top: 0; color: #1e3c72; }
+.ma-button-group { display: flex; gap: 1rem; margin-bottom: 1rem; }
+.ma-upload-button, .ma-sample-button { padding: 0.75rem 1.5rem; border: 2px solid #2a5298; background: white; color: #2a5298; border-radius: 6px; cursor: pointer; font-size: 1rem; font-weight: 500; transition: all 0.3s; }
+.ma-upload-button:hover, .ma-sample-button:hover { background: #2a5298; color: white; }
+.ma-json-input { width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 6px; font-family: 'Courier New', monospace; font-size: 0.9rem; resize: vertical; margin-bottom: 1rem; }
+.ma-json-input:focus { outline: none; border-color: #2a5298; }
+.ma-analyze-button { width: 100%; padding: 1rem; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: transform 0.2s; }
+.ma-analyze-button:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(42, 82, 152, 0.3); }
+.ma-analyze-button:disabled { opacity: 0.5; cursor: not-allowed; }
+.ma-error-message { background: #fee; border: 1px solid #fcc; color: #c33; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; }
+.ma-results { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); animation: fadeIn 0.5s; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+.ma-results h2 { margin-top: 0; color: #1e3c72; margin-bottom: 2rem; }
+.ma-result-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.ma-result-card { background: #f8f9fa; border-radius: 8px; padding: 1.5rem; border-left: 4px solid #2a5298; }
+.ma-result-card h4 { margin-top: 0; color: #1e3c72; font-size: 1.1rem; margin-bottom: 1rem; }
+.ma-header-card { grid-column: 1 / -1; background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; border: none; }
+.ma-header-card h3 { margin: 0 0 1rem 0; font-size: 1.5rem; }
+.ma-metadata-badges { display: flex; gap: 0.5rem; }
+.ma-badge { padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.85rem; font-weight: 500; }
+.ma-badge.ma-domain { background: rgba(255,255,255,0.2); }
+.ma-badge.ma-status { background: rgba(255,255,255,0.3); }
+.ma-attributes-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ma-attribute-tag { background: #e3f2fd; color: #1976d2; padding: 0.5rem 1rem; border-radius: 6px; font-size: 0.9rem; font-weight: 500; }
+.ma-applications-list, .ma-recommendations-list { margin: 0; padding-left: 1.5rem; }
+.ma-applications-list li, .ma-recommendations-list li { margin-bottom: 0.75rem; line-height: 1.6; }
+.ma-relationships { display: flex; flex-direction: column; gap: 1rem; }
+.ma-relationship-item strong { color: #1e3c72; text-transform: capitalize; }
+.ma-quality-summary { background: #fff3cd; border-left: 4px solid #ffc107; padding: 1rem; border-radius: 4px; }
+.ma-recommendations-card { grid-column: 1 / -1; background: #e8f5e9; border-left-color: #4caf50; }
+.ma-metadata-footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #e0e0e0; display: flex; justify-content: space-between; color: #666; }
+.ma-domains-info { background: white; border-radius: 8px; padding: 2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+.ma-domains-info h2 { margin-top: 0; color: #1e3c72; margin-bottom: 1rem; }
+.ma-intro-text { color: #666; font-size: 1.05rem; line-height: 1.6; margin-bottom: 2rem; }
+.ma-domains-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; }
+.ma-domain-card { background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%); border-radius: 12px; padding: 2rem; border: 2px solid #e0e0e0; transition: all 0.3s; }
+.ma-domain-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); border-color: #2a5298; }
+.ma-domain-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.ma-domain-header h3 { margin: 0; color: #1e3c72; text-transform: capitalize; font-size: 1.5rem; }
+.ma-domain-icon { font-size: 2rem; }
+.ma-domain-description { color: #555; line-height: 1.6; margin-bottom: 1.5rem; }
+.ma-domain-section { margin-bottom: 1.5rem; }
+.ma-domain-section h4 { color: #1e3c72; font-size: 1rem; margin-bottom: 0.75rem; }
+.ma-attributes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ma-attr-chip { background: #e3f2fd; color: #1976d2; padding: 0.4rem 0.8rem; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
+.ma-applications { margin: 0; padding-left: 1.25rem; }
+.ma-applications li { margin-bottom: 0.5rem; color: #555; line-height: 1.5; }
+.ma-loading { text-align: center; padding: 3rem; color: #666; font-size: 1.1rem; }
+@media (max-width: 768px) {
+  .ma-header-content { flex-direction: column; text-align: center; }
+  .ma-ministry-info { text-align: center; margin-top: 1rem; }
+  .ma-nav-tabs { flex-direction: column; }
+  .ma-nav-tabs button { width: 100%; }
+  .ma-button-group { flex-direction: column; }
+  .ma-result-grid, .ma-domains-grid { grid-template-columns: 1fr; }
+}

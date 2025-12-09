@@ -1,0 +1,43 @@
+# Otolith Image Analyzer - Python Requirements
+
+# Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+timm>=0.9.0  # PyTorch Image Models
+
+# Image Processing
+Pillow>=9.0.0
+opencv-python>=4.7.0
+albumentations>=1.3.0
+
+# Data Science
+numpy>=1.23.0
+pandas>=1.5.0
+scikit-learn>=1.2.0
+
+# Bioinformatics
+biopython>=1.81
+
+# API & Web Interface
+fastapi>=0.100.0
+uvicorn>=0.23.0
+gradio>=3.50.0
+pydantic>=2.0.0
+python-multipart>=0.0.6
+
+# Database
+sqlite3  # Built-in with Python
+
+# Utilities
+tqdm>=4.65.0
+requests>=2.31.0
+
+# Visualization (optional)
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.15.0
+
+# Development Tools (optional)
+jupyter>=1.0.0
+ipython>=8.12.0
+black>=23.3.0
