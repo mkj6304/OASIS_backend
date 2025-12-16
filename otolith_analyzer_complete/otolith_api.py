@@ -24,6 +24,26 @@ import sys
 sys.path.append('/home/claude')
 from otolith_model_training import OtolithClassifier, DataAugmentation
 
+# add near top of file (where app is created)
+from fastapi.middleware.cors import CORSMiddleware
+
+# Allowed origins — include your frontend(s)
+origins = [
+    "http://localhost:3000",
+    "http://127.0.0.1:3000",
+    # add any other dev hosts or production origins here, e.g.
+    # "https://your-production-domain.com",
+]
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,          # or ["*"] to allow all origins (dev only)
+    allow_credentials=True,
+    allow_methods=["*"],            # allow GET, POST, OPTIONS, etc.
+    allow_headers=["*"],            # allow custom headers
+)
+
+
 
 class OtolithInference:
     """Handles model inference for otolith images"""
