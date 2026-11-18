@@ -34,6 +34,12 @@ origins = [
     # add any other dev hosts or production origins here, e.g.
     # "https://your-production-domain.com",
 ]
+# FastAPI Application
+app = FastAPI(
+    title="Otolith Image Analyzer API",
+    description="AI-powered species identification from otolith images with integrated marine data",
+    version="1.0.0"
+)
 
 app.add_middleware(
     CORSMiddleware,
@@ -366,12 +372,6 @@ class OtolithInference:
         return response
 
 
-# FastAPI Application
-app = FastAPI(
-    title="Otolith Image Analyzer API",
-    description="AI-powered species identification from otolith images with integrated marine data",
-    version="1.0.0"
-)
 
 # Global inference engine
 inference_engine = None
