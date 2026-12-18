@@ -11,3 +11,43 @@ coverage/
 credentials.json
 token.json
 gdrive.env
+OASIS_SYSTEM_TEST_BUNDLE/
+benchmark_workspace/
+cmlre_metadata_analyzer/
+crossdomain/
+Edge Computation/
+logs/
+otolith_analyzer_complete/
+test-results/
+tests/
+create_testing_bundle.py
+make_test_bundle.py
+OASIS_SYSTEM_TEST_BUNDLE.zip
+
+# Python environments
+.venv/
+venv/
+env/
+
+# Environment files
+.env.*
+!.env.example
+
+# Python tooling
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Frontend generated files
+dist/
+.next/
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local databases
+*.sqlite3
