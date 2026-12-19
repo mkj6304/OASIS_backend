@@ -23,7 +23,7 @@ import uvicorn
 
 
 APP_VERSION = "1.0.0"
-DEFAULT_CORS_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000"
+DEFAULT_CORS_ORIGINS = "http://localhost:3000,http://127.0.0.1:3000,https://oasis-front-liard.vercel.app"
 cors_origins = [
     origin.strip()
     for origin in os.getenv("CORS_ORIGINS", DEFAULT_CORS_ORIGINS).split(",")
