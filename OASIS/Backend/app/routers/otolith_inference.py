@@ -1,6 +1,5 @@
 
 from fastapi import APIRouter, File, UploadFile, HTTPException
-from app.models.inference_retrieval import inference_retrieval
 import shutil
 import uuid
 import os
@@ -26,6 +25,9 @@ async def predict_otolith(file: UploadFile = File(...)):
     try:
         with open(saved_path, "wb") as buffer:
             shutil.copyfileobj(file.file, buffer)
+
+        # Load the ML module only when inference is requested
+        from app.models.inference_retrieval import inference_retrieval
 
         result = inference_retrieval(saved_path)
 
