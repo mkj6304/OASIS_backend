@@ -45,7 +45,7 @@ const LoginPage = () => {
     setLoading(true);
     try {
       const resp = await axios.post(
-        "http://127.0.0.1:8000/auth/login",
+        `${(process.env.REACT_APP_API_BASE || "http://127.0.0.1:8000").replace(/\/$/, "")}/auth/login`,
         payload,
         {
           headers: {

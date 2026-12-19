@@ -3,11 +3,10 @@ import React, { useEffect, useState, useRef } from "react";
 import axios from "axios";
 import "./ScientistHomeModule.css";
 
-// Realtime backend URL - update if needed
-const BACKEND_URL = "http://127.0.0.1:8000/visualize/map";
+const API_BASE = (process.env.REACT_APP_API_BASE || "http://127.0.0.1:8000").replace(/\/$/, "");
 
-// Heatmap backend URL (matches screenshot /ocean-heatmap/plot)
-const HEATMAP_URL = "http://127.0.0.1:8000/ocean-heatmap/plot";
+const BACKEND_URL = `${API_BASE}/visualize/map`;
+const HEATMAP_URL = `${API_BASE}/ocean-heatmap/plot`;
 
 const PARAMETERS = [
   { value: "DIC", label: "DIC" },
