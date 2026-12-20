@@ -6,7 +6,7 @@ import axios from "axios";
 import "./BiodiversityPlot.css";
 
 // API base — change if your backend runs on a different host/port
-const BASE_URL = "http://127.0.0.1:8000";
+const BASE_URL = (process.env.REACT_APP_API_BASE || "http://127.0.0.1:8000").replace(/\/+$/, "");
 
 const PLOTS_LIST = [
   "richness_heatmap",

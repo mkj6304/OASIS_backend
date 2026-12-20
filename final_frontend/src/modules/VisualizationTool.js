@@ -10,11 +10,14 @@ import VisualizationParametersPanel from "./VisualizationParametersPanel";
 import axios from "axios";
 
 // Endpoints (update these if your backend host/port changes)
-const TAXONOMY_URL = "http://127.0.0.1:8000/taxonomy/map";
-const BASE_OCEAN_BACKEND = "http://127.0.0.1:8000/ocean-overlay/multi";
-const BASE_BIODIVERSITY_BACKEND = "http://127.0.0.1:8000/biodiversity";
+const API_BASE = (process.env.REACT_APP_API_BASE || "http://127.0.0.1:8000").replace(/\/+$/, "");
+
+const TAXONOMY_URL = `${API_BASE}/taxonomy/map`;
+const BASE_OCEAN_BACKEND = `${API_BASE}/ocean-overlay/multi`;
+const BASE_BIODIVERSITY_BACKEND = `${API_BASE}/biodiversity`;
+
 // NEW GET endpoint for distribution-style plots (violin/box/corr/...)
-const NEW_DIST_PLOT_GET = "http://127.0.0.1:8000/ocean-dist/plot";
+const NEW_DIST_PLOT_GET = `${API_BASE}/ocean-dist/plot`;
 
 const PLOT_TYPES = [
   "line",
