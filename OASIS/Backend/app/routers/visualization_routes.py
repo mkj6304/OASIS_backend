@@ -20,14 +20,38 @@ print("USING UPLOAD_DIR:", UPLOAD_DIR)
 # ===============================
 # Load latest ocean file
 # ===============================
+
 def load_ocean_data():
-    files = [f for f in os.listdir(UPLOAD_DIR) if f.endswith(".csv")]
-    if not files:
-        return None
-    latest = sorted(files)[-1]
-    full_path = os.path.join(UPLOAD_DIR, latest)
-    print("LOADING FILE:", full_path)
-    return pd.read_csv(full_path)
+    required_columns = {"LAT", "LON"}
+
+    files = [
+        os.path.join(UPLOAD_DIR, f)
+        for f in os.listdir(UPLOAD_DIR)
+        if f.lower().endswith(".csv")
+    ]
+
+    # Check newest files first, but only accept valid ocean datasets.
+    files.sort(key=os.path.getmtime, reverse=True)
+
+    for full_path in files:
+        try:
+            df = pd.read_csv(full_path)
+
+            if required_columns.issubset(df.columns) and any(
+                col in df.columns for col in PARAMETERS
+            ):
+                print("LOADING VALID OCEAN FILE:", full_path)
+                return df
+
+            print("SKIPPING INVALID OCEAN FILE:", full_path)
+            print("AVAILABLE COLUMNS:", df.columns.tolist())
+
+        except Exception as e:
+            print("ERROR READING FILE:", full_path, e)
+
+    print("NO VALID OCEAN DATASET FOUND.")
+    return None
+
 
 
 # ===================================
